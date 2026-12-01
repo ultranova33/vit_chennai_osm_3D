@@ -29,6 +29,8 @@ function scoreText(q: string, qs: string, text: string): number {
   return 0;
 }
 
+const bonus = (s: number, b: number) => (s > 0 ? s + b : 0);
+
 export function searchPlaces(query: string, places: Place[], starred: Set<string>, limit = 12): Place[] {
   const q = norm(query);
   if (!q) return [];
@@ -37,8 +39,10 @@ export function searchPlaces(query: string, places: Place[], starred: Set<string
   for (const p of places) {
     let s = Math.max(
       scoreText(q, qs, p.name),
-      p.short ? scoreText(q, qs, p.short) + 5 : 0,
+      p.short ? bonus(scoreText(q, qs, p.short), 5) : 0,
       ...(p.aliases ?? []).map((a) => scoreText(q, qs, a)),
+      // caterer names find the hostel blocks they serve
+      ...(p.mess ? [...new Set([...p.mess.veg, ...p.mess.nonVeg, ...p.mess.special])].map((c) => Math.max(0, scoreText(q, qs, c) - 15)) : []),
     );
     if (!s) continue;
     if (starred.has(p.id)) s += 20;

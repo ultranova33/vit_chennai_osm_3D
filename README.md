@@ -61,11 +61,24 @@ Floor count is chosen in this order:
 ```json
 {
   "buildings": {
-    "way/303615097": { "name": "Academic Block 1", "short": "AB1", "category": "academic", "floors": 8, "aliases": ["AB-1"] }
+    "way/303615097": { "name": "Academic Block 1", "short": "AB1", "category": "academic", "floors": 8, "aliases": ["AB-1"] },
+    "way/304851801": {
+      "name": "Men's Hostel A Block", "short": "MH A", "category": "hostel",
+      "mess": { "veg": ["Rassense", "Fusion"], "nonVeg": ["Fusion"], "special": ["Mother"] }
+    }
+  },
+  "places": {
+    "way/336098039": { "name": "Basketball Court" }
   },
   "hidePlaces": ["node/123456"]
 }
 ```
+
+- `buildings`: overrides for OSM footprints. `mess` lists the caterers per menu type. They're shown on the hostel's panel, and searching a caterer name (e.g. "Fusion") finds the blocks it serves.
+- `places`: renames or recategorises OSM points of interest without editing OSM.
+- `hidePlaces`: removes duplicate or unwanted OSM points.
+
+Naming convention: hostels are `Men's Hostel X Block` / `Ladies' Hostel X Block` with short codes `MH X` / `LH X`. Academic blocks are `Academic Block N` / `ABN`. Old names (D1, D2…) stay searchable as aliases.
 
 Categories: `academic`, `hostel`, `admin`, `food`, `atm`, `print`, `health`, `parking`, `sports`, `gate`, `shop`, `landmark`, `transport`, `service`, `worship`, `building`.
 

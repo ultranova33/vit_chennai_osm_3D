@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { CATEGORIES } from '../lib/categories';
 import { osmUrl } from '../lib/data';
 import { formatDistance, formatEta } from '../lib/graph';
-import type { CategoryId, Place, RouteResult } from '../lib/types';
+import type { CategoryId, MessInfo, Place, RouteResult } from '../lib/types';
 import Icon from './Icon';
 
 export interface Ranked {
@@ -41,6 +41,39 @@ function RankedList({ items, onSelect, empty }: { items: Ranked[]; onSelect(p: P
         </li>
       ))}
     </ul>
+  );
+}
+
+const MESS_ROWS = [
+  ['veg', 'Veg', '#22c55e'],
+  ['nonVeg', 'Non-Veg', '#ef4444'],
+  ['special', 'Special', '#f59e0b'],
+] as const;
+
+function MessCard({ mess }: { mess: MessInfo }) {
+  return (
+    <section className="mess">
+      <h3 className="section-label">Mess caterers</h3>
+      <div className="mess-rows">
+        {MESS_ROWS.map(([key, label, color]) =>
+          mess[key].length ? (
+            <div className="mess-row" key={key} style={{ ['--c' as string]: color }}>
+              <span className="mess-type">
+                <span className="mess-dot" aria-hidden />
+                {label}
+              </span>
+              <span className="mess-list">
+                {mess[key].map((c) => (
+                  <span className="mess-chip" key={c}>
+                    {c}
+                  </span>
+                ))}
+              </span>
+            </div>
+          ) : null,
+        )}
+      </div>
+    </section>
   );
 }
 
@@ -100,6 +133,8 @@ export function PlaceDetails(p: PlaceDetailsProps) {
           )}
         </div>
       )}
+
+      {p.place.mess && <MessCard mess={p.place.mess} />}
 
       <section className="directions">
         <div className="directions-row">

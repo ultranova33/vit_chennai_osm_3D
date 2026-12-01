@@ -58,6 +58,7 @@ function BuildingForm({ target, onSave, onCancel }: { target: Extract<EditTarget
           ...(splitList(aliases).length && { aliases: splitList(aliases) }),
           ...(note.trim() && { note: note.trim() }),
           ...(hidden && { hidden: true }),
+          ...(m.mess && { mess: m.mess }),
         };
         onSave(b.id, meta);
       }}

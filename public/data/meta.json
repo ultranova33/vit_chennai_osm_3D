@@ -1,4 +1,75 @@
 {
-  "buildings": {},
-  "hidePlaces": []
+  "buildings": {
+    "way/303615097": { "name": "Academic Block 1", "short": "AB1", "category": "academic", "floors": 8, "aliases": ["VIT Academic Block 1", "AB-1"] },
+    "way/1331630754": { "name": "Academic Block 2", "short": "AB2", "category": "academic", "floors": 7, "aliases": ["VIT Academic Block 2", "AB-2"] },
+    "way/1307421325": { "name": "Academic Block 3", "short": "AB3", "category": "academic", "floors": 7, "aliases": ["VIT Academic Block 3", "AB-3"] },
+    "way/1331630757": { "name": "Academic Block 4", "short": "AB4", "category": "academic", "floors": 7, "aliases": ["VIT Academic Block 4", "AB-4"] },
+    "way/1371839861": { "name": "Sigma Block", "category": "academic" },
+    "way/1307421341": { "name": "Delta Block", "category": "academic" },
+    "way/304851802": { "name": "Library Block", "short": "Library", "category": "landmark", "aliases": ["VIT Chennai Library", "Central Library"] },
+    "way/1307421337": { "name": "Administrative Block", "short": "Admin Block", "category": "admin", "aliases": ["VIT Chennai Administrative Block", "Admin"] },
+    "way/1290197703": { "name": "Transport Office", "category": "admin" },
+    "way/1264114368": { "name": "MG Auditorium", "category": "landmark", "aliases": ["Auditorium"] },
+    "way/1307536233": { "name": "Guest House", "category": "service" },
+    "way/1307421340": { "name": "Health Centre", "category": "health", "aliases": ["Health Center", "Clinic", "Hospital"] },
+
+    "way/304851801": {
+      "name": "Men's Hostel A Block",
+      "short": "MH A",
+      "category": "hostel",
+      "aliases": ["A Block", "MH-A", "Mens Hostel A Block", "Boys Hostel A Block"],
+      "mess": { "veg": ["Rassense", "Fusion", "Proodle", "Mother"], "nonVeg": ["Rassense", "Fusion", "Mother"], "special": ["Fusion", "Mother"] }
+    },
+    "way/1264107708": {
+      "name": "Men's Hostel D Block",
+      "short": "MH D",
+      "category": "hostel",
+      "aliases": ["D Block", "MH-D", "D1 Block", "Boys Hostel Block D1"],
+      "note": "Formerly D1 Block",
+      "mess": { "veg": ["Rassense", "Fusion", "Proodle", "Mother"], "nonVeg": ["Rassense", "Fusion", "Mother"], "special": ["Fusion", "Mother"] }
+    },
+    "way/1264107709": {
+      "name": "Men's Hostel E Block",
+      "short": "MH E",
+      "category": "hostel",
+      "aliases": ["E Block", "MH-E", "D2 Block", "Hostel Block D2"],
+      "note": "Formerly D2 Block",
+      "mess": { "veg": ["Rassense", "Fusion", "Proodle", "Mother"], "nonVeg": ["Rassense", "Fusion", "Mother"], "special": ["Fusion", "Mother"] }
+    },
+    "way/1331630755": {
+      "name": "Ladies' Hostel B Block",
+      "short": "LH B",
+      "category": "hostel",
+      "aliases": ["B Block", "LH-B", "Ladies Hostel B Block", "Girls Hostel B Block"],
+      "mess": { "veg": ["Food Exo", "Shakti", "SRRC", "Zenith"], "nonVeg": ["Food Exo", "Shakti", "SRRC", "Zenith"], "special": ["Food Exo", "Shakti", "SRRC", "Zenith"] }
+    },
+    "way/1264109380": {
+      "name": "Ladies' Hostel C Block",
+      "short": "LH C",
+      "category": "hostel",
+      "aliases": ["C Block", "LH-C", "Ladies Hostel C Block", "Girls Hostel C Block"],
+      "mess": { "veg": ["Food Exo", "Shakti", "SRRC", "Zenith"], "nonVeg": ["Food Exo", "Shakti", "SRRC", "Zenith"], "special": ["Food Exo", "Shakti", "SRRC", "Zenith"] }
+    },
+
+    "way/1307421330": { "name": "Indian Bank", "category": "atm", "aliases": ["Bank", "ATM"] },
+    "way/1307421328": { "name": "Domino's Pizza", "category": "food", "aliases": ["Dominos"] },
+    "way/336098037": { "name": "VMART Supermarket", "category": "shop", "aliases": ["V-Mart", "Supermarket"] },
+    "way/1307421326": { "name": "North Square", "category": "shop" },
+    "way/1307421329": { "name": "Salon", "category": "shop", "aliases": ["Barber"] },
+    "way/1428292794": { "name": "Jarvinia Tea Kadai", "category": "food", "aliases": ["Tea Kadai", "Tea shop"] },
+    "way/1307536231": { "name": "Sewage Treatment Plant", "short": "STP", "category": "service" },
+    "way/1307536232": { "name": "Sewage Treatment Plant", "short": "STP", "category": "service" }
+  },
+  "places": {
+    "way/336098039": { "name": "Basketball Court" },
+    "way/1264114370": { "name": "Running Ground", "aliases": ["Track"] },
+    "way/1307421333": { "name": "Volleyball Court" },
+    "way/1371839862": { "name": "Volleyball Court" },
+    "way/1307421336": { "name": "Cricket Ground" },
+    "way/1331630766": { "name": "Swimming Pool", "aliases": ["Pool"] },
+    "way/1371839863": { "name": "Football Court" },
+    "way/1307536236": { "name": "Student Parking" },
+    "node/12108610360": { "name": "Faculty Parking" }
+  },
+  "hidePlaces": ["way/336098040"]
 }

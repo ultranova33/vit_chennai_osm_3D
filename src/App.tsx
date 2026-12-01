@@ -9,6 +9,7 @@ import SearchBar from './components/SearchBar';
 import { CategoryList, PlaceDetails, Sheet, type Ranked, type StartOption } from './components/Panels';
 import EditPanel, { type EditTarget } from './components/EditPanel';
 import Icon from './components/Icon';
+import Logo, { LogoMark } from './components/Logo';
 import { CATEGORIES } from './lib/categories';
 import { buildPlaces, decorateBuildings, loadCampusData, resolveBuilding } from './lib/data';
 import { buildGraph, walkRoute } from './lib/graph';
@@ -54,7 +55,7 @@ export default function App() {
     return (
       <div className="boot">
         <div className="boot-logo">
-          <Icon name="pin" size={28} />
+          <LogoMark size={56} />
         </div>
         <div className="boot-text">Loading campus…</div>
       </div>
@@ -331,7 +332,7 @@ function CampusApp({ data }: { data: CampusData }) {
   const mergedMeta = () => {
     const buildings = { ...data.meta.buildings };
     for (const [id, m] of Object.entries(draftMeta)) buildings[id] = m;
-    return { buildings, hidePlaces: data.meta.hidePlaces ?? [] };
+    return { buildings, places: data.meta.places ?? {}, hidePlaces: data.meta.hidePlaces ?? [] };
   };
   const mergedPins = () => {
     const del = new Set(deletedPins);
@@ -392,13 +393,8 @@ function CampusApp({ data }: { data: CampusData }) {
       {/* ---------- top bar ---------- */}
       <header className="topbar">
         <button className="brand" onClick={() => mapRef.current?.fitCampus()} title="Show whole campus">
-          <span className="brand-mark">
-            <Icon name="pin" size={18} />
-          </span>
-          <span className="brand-text">
-            VIT<span>map</span>
-          </span>
-          <span className="brand-sub">Chennai</span>
+          <Logo />
+          <span className="brand-sub">Campus Map</span>
         </button>
 
         <SearchBar places={places} starred={starred} onSelect={(p) => select(p)} onCategory={openCategory} />

@@ -5,6 +5,7 @@ import type {
   BuildingMeta,
   CampusData,
   CategoryId,
+  MessInfo,
   MetaFile,
   PinProps,
   Place,
@@ -43,7 +44,7 @@ export async function loadCampusData(): Promise<CampusData> {
     green,
     osmPlaces,
     pins,
-    meta: { buildings: meta?.buildings ?? {}, hidePlaces: meta?.hidePlaces ?? [] },
+    meta: { buildings: meta?.buildings ?? {}, places: meta?.places ?? {}, hidePlaces: meta?.hidePlaces ?? [] },
     osmMeta,
   };
 }
@@ -72,6 +73,7 @@ export interface ResolvedBuilding {
   named: boolean;
   hidden: boolean;
   note?: string;
+  mess?: MessInfo;
 }
 
 export function resolveBuilding(f: BuildingFeature, meta: BuildingMeta | undefined): ResolvedBuilding {
@@ -106,6 +108,7 @@ export function resolveBuilding(f: BuildingFeature, meta: BuildingMeta | undefin
     named: Boolean(name),
     hidden: Boolean(m.hidden),
     note: m.note,
+    mess: m.mess,
   };
 }
 
@@ -152,16 +155,20 @@ export function buildPlaces(
       floorsConfirmed: r.floorsConfirmed,
       note: r.note,
       num: r.num,
+      mess: r.mess,
     });
   }
   const hidden = new Set(data.meta.hidePlaces ?? []);
   for (const f of data.osmPlaces.features) {
     const p = f.properties;
     if (hidden.has(p.id)) continue;
+    const o = data.meta.places?.[p.id] ?? {};
     out.push({
       id: p.id,
-      name: p.name,
-      category: isCategory(p.category) ? p.category : 'service',
+      name: o.name?.trim() || p.name,
+      aliases: o.aliases,
+      note: o.note,
+      category: isCategory(o.category) ? o.category : isCategory(p.category) ? p.category : 'service',
       coord: f.geometry.coordinates as [number, number],
       source: 'osm',
     });

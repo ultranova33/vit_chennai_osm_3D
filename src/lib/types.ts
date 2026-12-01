@@ -35,6 +35,14 @@ export interface Place {
   floorsConfirmed?: boolean;
   note?: string;
   num?: number;
+  mess?: MessInfo;
+}
+
+/** Mess caterers serving a hostel block, per menu type. */
+export interface MessInfo {
+  veg: string[];
+  nonVeg: string[];
+  special: string[];
 }
 
 export interface BuildingProps {
@@ -59,9 +67,18 @@ export interface BuildingMeta {
   aliases?: string[];
   note?: string;
   hidden?: boolean;
+  mess?: MessInfo;
+}
+/** Overrides for OSM points of interest (keyed by OSM id). */
+export interface PlaceMeta {
+  name?: string;
+  category?: CategoryId;
+  aliases?: string[];
+  note?: string;
 }
 export interface MetaFile {
   buildings: Record<string, BuildingMeta>;
+  places?: Record<string, PlaceMeta>;
   /** OSM place ids (node/123) to hide from the map */
   hidePlaces?: string[];
 }
