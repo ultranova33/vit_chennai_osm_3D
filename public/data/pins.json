@@ -1,4 +1,14 @@
 {
   "type": "FeatureCollection",
-  "features": []
+  "features": [
+    { "type": "Feature", "properties": { "id": "pin/gazebo-1", "name": "Gazebo 1", "category": "food", "note": "Gazebo food court · west arm", "aliases": ["Gazebo - 1"] }, "geometry": { "type": "Point", "coordinates": [80.154505, 12.84166] } },
+    { "type": "Feature", "properties": { "id": "pin/gazebo-2", "name": "Gazebo 2", "category": "food", "note": "Gazebo food court · south side, west", "aliases": ["Gazebo - 2"] }, "geometry": { "type": "Point", "coordinates": [80.154675, 12.841556] } },
+    { "type": "Feature", "properties": { "id": "pin/dakshin", "name": "Dakshin", "category": "food", "note": "Gazebo food court · stall 3", "aliases": ["Dakshin - 3", "Gazebo 3"] }, "geometry": { "type": "Point", "coordinates": [80.154906, 12.841506] } },
+    { "type": "Feature", "properties": { "id": "pin/lassi-house", "name": "Lassi House", "category": "food", "note": "Gazebo food court · east arm", "aliases": ["Lassi", "Gazebo 4"] }, "geometry": { "type": "Point", "coordinates": [80.155185, 12.841545] } },
+
+    { "type": "Feature", "properties": { "id": "pin/sris", "name": "Sri's", "category": "food", "note": "North Square · south corner", "aliases": ["Sris"] }, "geometry": { "type": "Point", "coordinates": [80.154099, 12.844026] } },
+    { "type": "Feature", "properties": { "id": "pin/tea-cafe", "name": "Tea Cafe", "category": "food", "note": "North Square · east corner", "aliases": ["Tea"] }, "geometry": { "type": "Point", "coordinates": [80.154238, 12.844177] } },
+    { "type": "Feature", "properties": { "id": "pin/alphas", "name": "Alpha's", "category": "food", "note": "North Square · north corner", "aliases": ["Alphas"] }, "geometry": { "type": "Point", "coordinates": [80.154078, 12.844313] } },
+    { "type": "Feature", "properties": { "id": "pin/georgias-cafe", "name": "Georgia's Cafe", "category": "food", "note": "North Square · west corner", "aliases": ["Georgias", "Georgia's"] }, "geometry": { "type": "Point", "coordinates": [80.153934, 12.844181] } }
+  ]
 }
