@@ -1,0 +1,62 @@
+name: Weekly OSM sync
+
+on:
+  schedule:
+    - cron: '30 21 * * 0' # Sundays 21:30 UTC = Monday 03:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: osm-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Pull latest OpenStreetMap data
+        run: npm run sync-osm
+
+      - name: Sanity-check output
+        run: |
+          node -e "
+            const b = require('./public/data/buildings.json');
+            const w = require('./public/data/walkways.json');
+            if (b.features.length < 5 || w.features.length < 5) {
+              console.error('Suspiciously little data — refusing to commit', b.features.length, w.features.length);
+              process.exit(1);
+            }
+            console.log('buildings', b.features.length, 'walkways', w.features.length);
+          "
+
+      - name: Build still passes
+        run: npm run build
+
+      - name: Open a pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/osm-sync
+          delete-branch: true
+          add-paths: public/data/*.json
+          commit-message: 'data: weekly OpenStreetMap sync'
+          title: 'data: weekly OpenStreetMap sync'
+          body: |
+            Automated weekly pull from OpenStreetMap via `scripts/sync-osm.mjs`.
+
+            Only machine-generated files change (`campus`, `buildings`, `walkways`, `water`, `green`, `places`, `osm-meta`).
+            Hand-maintained `meta.json` and `pins.json` are never touched.
+
+            Building numbers (`#n` in contributor mode) can shift when OSM adds buildings — names and floors in `meta.json` are keyed by OSM id, so they are unaffected.
