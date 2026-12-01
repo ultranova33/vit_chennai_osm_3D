@@ -43,6 +43,7 @@ Everything the map shows lives in `public/data/`.
 | `osm-meta.json` | sync timestamp and counts | sync script |
 | **`meta.json`** | building names, short codes, floors, categories, aliases | **you** |
 | **`pins.json`** | custom pins (food, ATMs, xerox, gates…) | **you** |
+| **`custom-buildings.json`** | hand-drawn footprints for structures missing from OSM (e.g. Amul Stall), ids `custom/…` | **you** |
 
 The sync script never touches `meta.json` or `pins.json`. Building overrides are keyed by OSM id (e.g. `way/303615097`), so they survive re-syncs even if the `#n` numbers shift.
 

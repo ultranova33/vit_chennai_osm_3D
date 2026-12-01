@@ -55,6 +55,7 @@
     "way/1307421328": { "name": "Domino's Pizza", "category": "food", "aliases": ["Dominos"] },
     "way/336098037": { "name": "VMART Supermarket", "category": "shop", "aliases": ["V-Mart", "Supermarket"] },
     "way/1307421326": { "name": "North Square", "category": "food", "aliases": ["North Square food court"], "note": "Food court: Sri's, Tea Cafe, Alpha's, Georgia's Cafe" },
+    "custom/amul-stall": { "name": "Amul Stall", "category": "food", "floors": 1, "aliases": ["Amul", "Amul parlour", "Ice cream"] },
     "way/1264114369": { "name": "Gazebo", "category": "food", "aliases": ["Gazebo food court"], "note": "Food court: Gazebo 1, Gazebo 2, Dakshin, Lassi House" },
     "way/1307421329": { "name": "Salon", "category": "shop", "aliases": ["Barber"] },
     "way/1428292794": { "name": "Jarvinia Tea Kadai", "category": "food", "aliases": ["Tea Kadai", "Tea shop"] },

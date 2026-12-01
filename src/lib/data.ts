@@ -36,9 +36,11 @@ export async function loadCampusData(): Promise<CampusData> {
     getJSON<MetaFile>(base + 'meta.json', { buildings: {} }),
     getJSON<CampusData['osmMeta']>(base + 'osm-meta.json', null),
   ]);
+  const custom = await getJSON(base + 'custom-buildings.json', empty<CampusData['buildings']>());
   return {
     campus,
-    buildings,
+    buildings: mergeCustomBuildings(buildings, custom),
+
     walkways,
     water,
     green,
@@ -47,6 +49,39 @@ export async function loadCampusData(): Promise<CampusData> {
     meta: { buildings: meta?.buildings ?? {}, places: meta?.places ?? {}, hidePlaces: meta?.hidePlaces ?? [] },
     osmMeta,
   };
+}
+
+/**
+ * Hand-drawn footprints (public/data/custom-buildings.json) for structures missing from OSM.
+ * The weekly sync never touches that file. They get numbers after the OSM buildings.
+ */
+function mergeCustomBuildings(osm: CampusData['buildings'], custom: CampusData['buildings']): CampusData['buildings'] {
+  if (!custom?.features?.length) return osm;
+  let next = osm.features.reduce((m, f) => Math.max(m, f.properties.num || 0), 0);
+  const extra = custom.features
+    .filter((f) => f?.geometry && f.properties?.id)
+    .map((f) => {
+      const ring = (f.geometry.type === 'Polygon' ? f.geometry.coordinates[0] : f.geometry.coordinates[0][0]).slice(0, -1);
+      const cx = ring.reduce((s, c) => s + c[0], 0) / ring.length;
+      const cy = ring.reduce((s, c) => s + c[1], 0) / ring.length;
+      const p = f.properties;
+      return {
+        ...f,
+        properties: {
+          id: p.id,
+          num: p.num || ++next,
+          name: p.name || '',
+          building: p.building || 'yes',
+          part: 0,
+          levels: p.levels ?? null,
+          height: p.height ?? null,
+          amenity: p.amenity || '',
+          cx: p.cx ?? Number(cx.toFixed(6)),
+          cy: p.cy ?? Number(cy.toFixed(6)),
+        },
+      };
+    });
+  return { ...osm, features: [...osm.features, ...extra] };
 }
 
 /* ---------- floors / heights ---------- */

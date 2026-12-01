@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "custom/amul-stall",
+        "name": "Amul Stall",
+        "building": "kiosk",
+        "levels": 1
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.156159,
+              12.841884
+            ],
+            [
+              80.156223,
+              12.841884
+            ],
+            [
+              80.156223,
+              12.841924
+            ],
+            [
+              80.156159,
+              12.841924
+            ],
+            [
+              80.156159,
+              12.841884
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
