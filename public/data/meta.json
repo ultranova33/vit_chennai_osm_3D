@@ -36,6 +36,13 @@
       "note": "Formerly D2 Block",
       "mess": { "veg": ["Rassense", "Fusion", "Proodle", "Mother"], "nonVeg": ["Rassense", "Fusion", "Mother"], "special": ["Fusion", "Mother"] }
     },
+    "custom/mh-f-block": {
+      "name": "Men's Hostel F Block",
+      "short": "MH F",
+      "category": "hostel",
+      "aliases": ["F Block", "MH-F", "Freshers Hostel", "First Year Hostel", "Boys Hostel F Block"],
+      "note": "Freshers' hostel"
+    },
     "way/1331630755": {
       "name": "Ladies' Hostel B Block",
       "short": "LH B",
