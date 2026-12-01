@@ -20,7 +20,8 @@ const PATHS: Record<string, string> = {
   building: 'M4 21V5l8-3 8 3v16M9 21v-4h6v4M8 8h1m3 0h1m3 0h1M8 12h1m3 0h1m3 0h1',
   external: 'M14 4h6v6m0-6L10 14M18 14v6H4V6h6',
   trash: 'M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3',
-  cube: 'm12 2 9 5v10l-9 5-9-5V7l9-5zm0 10 9-5m-9 5v10m0-10L3 7',
+  share: 'M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7',
+  cube:'m12 2 9 5v10l-9 5-9-5V7l9-5zm0 10 9-5m-9 5v10m0-10L3 7',
 };
 
 export default function Icon({ name, size = 18, filled = false }: { name: keyof typeof PATHS | string; size?: number; filled?: boolean }) {

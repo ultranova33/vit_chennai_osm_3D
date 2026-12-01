@@ -86,6 +86,7 @@ interface PlaceDetailsProps {
   place: Place;
   starred: boolean;
   onStar(): void;
+  onShare?: () => void;
   nearby: Ranked[];
   onSelect(p: Place): void;
   startOptions: StartOption[];
@@ -112,6 +113,11 @@ export function PlaceDetails(p: PlaceDetailsProps) {
         <button className={`icon-btn star ${p.starred ? 'is-on' : ''}`} onClick={p.onStar} aria-pressed={p.starred} aria-label={p.starred ? 'Unstar' : 'Star this place'}>
           <Icon name="star" filled={p.starred} />
         </button>
+        {p.onShare && (
+          <button className="icon-btn share" onClick={p.onShare} aria-label="Share a link to this place" title="Share link">
+            <Icon name="share" />
+          </button>
+        )}
       </header>
 
       {(p.place.floors || p.place.note) && (

@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "custom/f-block-path",
+        "highway": "footway",
+        "name": "F Block Path"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.158586,
+            12.84543
+          ],
+          [
+            80.1586537,
+            12.8456386
+          ],
+          [
+            80.1587213,
+            12.8458471
+          ]
+        ]
+      }
+    }
+  ]
+}

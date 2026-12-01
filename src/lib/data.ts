@@ -36,12 +36,15 @@ export async function loadCampusData(): Promise<CampusData> {
     getJSON<MetaFile>(base + 'meta.json', { buildings: {} }),
     getJSON<CampusData['osmMeta']>(base + 'osm-meta.json', null),
   ]);
-  const custom = await getJSON(base + 'custom-buildings.json', empty<CampusData['buildings']>());
+  const [custom, customPaths] = await Promise.all([
+    getJSON(base + 'custom-buildings.json', empty<CampusData['buildings']>()),
+    getJSON(base + 'custom-walkways.json', empty<CampusData['walkways']>()),
+  ]);
   return {
     campus,
     buildings: mergeCustomBuildings(buildings, custom),
-
-    walkways,
+    // hand-drawn paths (never touched by the OSM sync) join the routing graph at shared coordinates
+    walkways: { ...walkways, features: [...walkways.features, ...(customPaths?.features ?? []).filter((f) => f?.geometry)] },
     water,
     green,
     osmPlaces,

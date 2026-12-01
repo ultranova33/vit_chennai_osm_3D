@@ -15,6 +15,7 @@ import { buildPlaces, decorateBuildings, loadCampusData, resolveBuilding } from 
 import { buildGraph, walkRoute } from './lib/graph';
 import * as store from './lib/storage';
 import { themeForIST } from './lib/theme';
+import { buildSlugIndex, readPlaceParam, shareUrl, writePlaceParam } from './lib/links';
 import type { Basemap, BuildingMeta, CampusData, CategoryId, LngLat, PinProps, Place, RouteResult, Theme } from './lib/types';
 
 const DEFAULT_LAYERS: LayerToggles = { labels: true, places: true, paths: true, shuttles: true };
@@ -107,6 +108,7 @@ function CampusApp({ data }: { data: CampusData }) {
     return buildPlaces(data, draftMeta, draftPins).filter((p) => !del.has(p.id));
   }, [data, draftMeta, draftPins, deletedPins]);
   const placeById = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
+  const slugs = useMemo(() => buildSlugIndex(places), [places]);
   const graph = useMemo(() => buildGraph(data.walkways), [data.walkways]);
   const campusCentre = useMemo<LngLat>(() => {
     const src = data.campus.features.length ? data.campus : data.buildings;
@@ -351,6 +353,46 @@ function CampusApp({ data }: { data: CampusData }) {
   const [bearing, setBearing] = useState(0);
   const [mapReady, setMapReady] = useState(false);
 
+  /* ---------- share links (?p=ab1) ---------- */
+  const deepLinkDone = useRef(false);
+  useEffect(() => {
+    if (!mapReady || deepLinkDone.current) return;
+    deepLinkDone.current = true;
+    const slug = readPlaceParam();
+    if (!slug) return;
+    const id = slugs.bySlug.get(slug);
+    const p = id ? placeById.get(id) : undefined;
+    if (p) setTimeout(() => select(p), 250);
+    else {
+      writePlaceParam(null);
+      setToast(`Couldn’t find “${slug}” on the map.`);
+    }
+  }, [mapReady, slugs, placeById, select]);
+  useEffect(() => {
+    if (!deepLinkDone.current) return; // don't wipe ?p= before the deep link is applied
+    writePlaceParam(selected ? (slugs.byId.get(selected.id) ?? null) : null);
+  }, [selected, slugs]);
+
+  const sharePlace = async (p: Place) => {
+    const slug = slugs.byId.get(p.id);
+    if (!slug) return;
+    const url = shareUrl(slug);
+    try {
+      if (navigator.share && window.matchMedia?.('(pointer: coarse)').matches) {
+        await navigator.share({ title: `${p.name} · VIT Chennai`, text: `${p.name} on the VIT Chennai campus map`, url });
+        return;
+      }
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError') return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setToast('Link copied — paste it anywhere.');
+    } catch {
+      setToast(url);
+    }
+  };
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !(e.target instanceof HTMLInputElement)) {
@@ -570,6 +612,7 @@ function CampusApp({ data }: { data: CampusData }) {
             place={selected}
             starred={starred.has(selected.id)}
             onStar={() => toggleStar(selected.id)}
+            onShare={slugs.byId.has(selected.id) ? () => sharePlace(selected) : undefined}
             nearby={nearby}
             onSelect={(p) => select(p)}
             startOptions={startOptions}
